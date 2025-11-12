@@ -1,21 +1,20 @@
 'use client';
 
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Slider } from '@/components/ui/slider';
-import { brands, categories, rarities } from '@/lib/data';
+import { brands, rarities } from '@/lib/data';
 
-export default function FilterSidebar() {
+function FilterSidebarContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Use a state that can be null initially to avoid hydration mismatch
   const [priceRange, setPriceRange] = useState<number[] | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -30,9 +29,9 @@ export default function FilterSidebar() {
     setSelectedBrands(brandsParam ? brandsParam.split(',') : []);
     setSelectedCategories(categoriesParam ? categoriesParam.split(',') : []);
     setSelectedRarity(rarityParam || '');
-    
+
     if (priceParam) {
-      setPriceRange([parseInt(priceParam)]);
+      setPriceRange([Number.parseInt(priceParam, 10)]);
     } else {
       setPriceRange([500000]);
     }
@@ -78,7 +77,7 @@ export default function FilterSidebar() {
       : currentSelection.filter((item) => item !== id);
     handleFilterChange(type, newSelection);
   };
-  
+
   const clearFilters = () => {
     router.push(pathname);
   };
@@ -139,11 +138,30 @@ export default function FilterSidebar() {
             </>
           )}
         </div>
-        
+
         <Button variant="ghost" onClick={clearFilters} className="w-full">
           Clear All Filters
         </Button>
       </CardContent>
     </Card>
+  );
+}
+
+export default function FilterSidebar() {
+  return (
+    <Suspense
+      fallback={
+        <Card>
+          <CardHeader>
+            <CardTitle>Filters</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">Loading filters…</p>
+          </CardContent>
+        </Card>
+      }
+    >
+      <FilterSidebarContent />
+    </Suspense>
   );
 }

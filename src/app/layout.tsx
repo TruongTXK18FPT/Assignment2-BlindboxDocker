@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { Toaster } from '@/components/ui/toaster';
-import './globals.css';
 import { cn } from '@/lib/utils';
+import { Toaster } from '@/components/ui/toaster';
+import { Providers } from '@/components/providers';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'BlindBoxVerse',
@@ -37,7 +38,7 @@ export default function RootLayout({
         )}
         suppressHydrationWarning={true}
       >
-        {children}
+        <Providers>{children}</Providers>
         <Toaster />
       </body>
     </html>

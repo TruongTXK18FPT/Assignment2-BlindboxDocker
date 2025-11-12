@@ -1,8 +1,8 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
@@ -16,16 +16,15 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
+  LayoutDashboard,
+  Gift,
+  LogOut,
+  Shield,
   Users,
   Tags,
   Folder,
-  Gift,
-  LayoutDashboard,
-  LogOut,
-  ChevronDown,
 } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Logo } from '@/components/icons';
 import {
   DropdownMenu,
@@ -33,30 +32,60 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useAuth } from '@/components/auth/auth-context';
+import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/dashboard/users', icon: Users, label: 'Users' },
-  { href: '/dashboard/brands', icon: Tags, label: 'Brands' },
-  { href: '/dashboard/categories', icon: Folder, label: 'Categories' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Overview' },
   { href: '/dashboard/blindboxes', icon: Gift, label: 'BlindBoxes' },
+  { href: '/dashboard/users', icon: Users, label: 'Users', disabled: false },
+  { href: '/dashboard/brands', icon: Tags, label: 'Brands', disabled: false },
+  { href: '/dashboard/categories', icon: Folder, label: 'Categories', disabled: false },
 ];
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const adminAvatar = PlaceHolderImages.find((img) => img.id === 'admin-avatar');
+  const router = useRouter();
+  const { toast } = useToast();
+  const { user, loading, signOut, hasRole } = useAuth();
+
+  useEffect(() => {
+    if (!loading) {
+      if (!user) {
+        toast({
+          title: 'Authentication required',
+          description: 'Please sign in to continue.',
+          variant: 'destructive',
+        });
+        router.replace('/login');
+      } else if (!hasRole(1, 2)) {
+        toast({
+          title: 'Insufficient permissions',
+          description: 'Dashboard access is limited to administrators and moderators.',
+          variant: 'destructive',
+        });
+        router.replace('/shop');
+      }
+    }
+  }, [loading, user, hasRole, router, toast]);
+
+  if (loading || !user || !hasRole(1, 2)) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-muted/30">
+        <div className="flex items-center gap-3 rounded-xl bg-white px-6 py-4 shadow-lg">
+          <Shield className="h-6 w-6 animate-pulse text-primary" />
+          <p className="font-medium text-muted-foreground">Validating access…</p>
+        </div>
+      </div>
+    );
+  }
+
+  const initials = user.email.charAt(0).toUpperCase();
 
   return (
     <SidebarProvider>
       <div className="md:bg-muted/40">
-        <Sidebar
-          variant="inset"
-          className="border-none bg-transparent shadow-none"
-        >
+        <Sidebar variant="inset" className="border-none bg-transparent shadow-none">
           <div className="flex h-full flex-col rounded-2xl bg-card shadow-xl">
             <SidebarHeader className="p-4">
               <Link href="/" className="flex items-center gap-2">
@@ -74,8 +103,9 @@ export default function DashboardLayout({
                       asChild
                       isActive={pathname === item.href}
                       tooltip={item.label}
+                      disabled={item.disabled}
                     >
-                      <Link href={item.href}>
+                      <Link href={item.disabled ? '#' : item.href} aria-disabled={item.disabled}>
                         <item.icon />
                         <span>{item.label}</span>
                       </Link>
@@ -89,30 +119,26 @@ export default function DashboardLayout({
                 <DropdownMenuTrigger asChild>
                   <div className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-accent">
                     <Avatar>
-                      {adminAvatar && (
-                        <AvatarImage
-                          src={adminAvatar.imageUrl}
-                          alt="Admin"
-                          data-ai-hint={adminAvatar.imageHint}
-                        />
-                      )}
-                      <AvatarFallback>A</AvatarFallback>
+                      <AvatarFallback>{initials}</AvatarFallback>
                     </Avatar>
                     <div className="flex-1 text-left">
-                      <p className="font-semibold">Admin</p>
-                      <p className="text-xs text-muted-foreground">
-                        admin@example.com
+                      <p className="font-semibold">
+                        {user.email.split('@')[0]}
                       </p>
+                      <p className="text-xs text-muted-foreground">{user.roleName}</p>
                     </div>
-                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                    <LogOut className="h-4 w-4 text-muted-foreground" />
                   </div>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56">
-                  <DropdownMenuItem>
-                    <Link href="/" className="flex w-full items-center">
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Log out</span>
-                    </Link>
+                <DropdownMenuContent className="w-56" align="end">
+                  <DropdownMenuItem
+                    onClick={() => {
+                      signOut();
+                      router.push('/login');
+                    }}
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -122,9 +148,8 @@ export default function DashboardLayout({
         <SidebarInset>
           <header className="flex h-16 items-center justify-between gap-4 border-b bg-background/50 px-6 backdrop-blur-sm md:justify-end">
             <SidebarTrigger className="md:hidden" />
-            {/* Can add breadcrumbs or other header content here */}
           </header>
-          <main className="flex-1 bg-background p-6">{children}</main>
+          <main className="flex-1 bg-background p-6 overflow-auto">{children}</main>
         </SidebarInset>
       </div>
     </SidebarProvider>

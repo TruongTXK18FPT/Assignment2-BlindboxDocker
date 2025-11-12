@@ -1,104 +1,104 @@
-import { blindBoxes } from '@/lib/data';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import RelatedProducts from '@/components/shop/related-products';
-import { RaritySuggestions } from '@/components/shop/rarity-suggestions';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getBlindBoxes, getBrandById } from '@/lib/api';
+import { formatPrice } from '@/lib/utils';
 
 type Props = {
   params: { id: string };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const box = blindBoxes.find((b) => b.id === params.id);
-  if (!box) {
+  try {
+    const id = Number(params.id);
+    if (Number.isNaN(id)) {
+      return { title: 'Not Found' };
+    }
+    const items = await getBlindBoxes();
+    const box = items.find((b) => b.blindBoxId === id);
+    if (!box) {
+      return { title: 'Not Found' };
+    }
     return {
-      title: 'Not Found',
+      title: `${box.name} - BlindBoxVerse`,
+      description: `${box.name} (${box.rarity}) from category ${box.categoryName}`,
     };
+  } catch {
+    return { title: 'BlindBox Detail' };
   }
-  return {
-    title: `${box.name} - BlindBoxVerse`,
-    description: box.description,
-  };
 }
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  const box = blindBoxes.find((b) => b.id === params.id);
+export const dynamic = 'force-dynamic';
 
-  if (!box) {
+export default async function ProductDetailPage({ params }: { params: { id: string } }) {
+  const blindBoxId = Number(params.id);
+  if (Number.isNaN(blindBoxId)) {
     notFound();
   }
 
-  const image = PlaceHolderImages.find((img) => img.id === box.image);
+  let item = null;
+  try {
+    const items = await getBlindBoxes();
+    item = items.find((b) => b.blindBoxId === blindBoxId) ?? null;
+  } catch (error) {
+    console.error('Failed to load blind boxes', error);
+  }
+
+  if (!item) {
+    notFound();
+  }
+
+  let brandName = `Brand #${item.brandId}`;
+  try {
+    const brand = await getBrandById(item.brandId);
+    brandName = brand.brandName;
+  } catch {
+    // ignore and fallback
+  }
 
   return (
     <div className="container py-10">
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        <div className="group relative">
-          {image && (
-            <Card className="overflow-hidden">
-              <Image
-                src={image.imageUrl}
-                alt={box.name}
-                width={600}
-                height={600}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={image.imageHint}
-              />
-            </Card>
-          )}
-        </div>
-        <div>
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-3xl">{box.name}</CardTitle>
-              <CardDescription className="text-lg">{box.category} by {box.brand}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-6 text-3xl font-bold text-primary">
-                {box.price.toLocaleString()}đ
-              </p>
-              <Tabs defaultValue="description" className="w-full">
-                <TabsList>
-                  <TabsTrigger value="description">Description</TabsTrigger>
-                  <TabsTrigger value="brand">Brand Info</TabsTrigger>
-                  <TabsTrigger value="rarity">Rarity Stats</TabsTrigger>
-                </TabsList>
-                <TabsContent value="description" className="mt-4 text-base">
-                  {box.description}
-                </TabsContent>
-                <TabsContent value="brand" className="mt-4 text-base">
-                  {box.brandInfo}
-                </TabsContent>
-                <TabsContent value="rarity" className="mt-4 space-y-4 text-base">
-                  <p>{box.rarityStats}</p>
-                  <RaritySuggestions rarityStats={box.rarityStats} />
-                </TabsContent>
-              </Tabs>
-              <Button size="lg" className="mt-8 w-full animate-pulse-glow rounded-full text-lg">
-                Buy Now
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
+      <div className="mb-6">
+        <Link href="/shop" className="text-sm text-primary underline">
+          ← Back to inventory
+        </Link>
       </div>
-      <RelatedProducts currentBoxId={box.id} />
+      <div className="space-y-6 rounded-2xl border bg-card p-6 shadow-lg">
+        <div>
+          <h1 className="font-headline text-3xl font-bold">{item.name}</h1>
+          <p className="text-muted-foreground">
+            Category: {item.categoryName} · Brand: {brandName}
+          </p>
+        </div>
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <dt className="text-sm text-muted-foreground">BlindBox ID</dt>
+            <dd className="text-lg font-semibold">{item.blindBoxId}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Rarity</dt>
+            <dd className="text-lg font-semibold">{item.rarity}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Price</dt>
+            <dd className="text-lg font-semibold">{formatPrice(item.price)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Stock</dt>
+            <dd className="text-lg font-semibold">{item.stock}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">Release Date</dt>
+            <dd className="text-lg font-semibold">
+              {item.releaseDate ? new Date(item.releaseDate).toLocaleDateString() : '—'}
+            </dd>
+          </div>
+        </dl>
+        <p className="rounded-lg border border-dashed border-muted-foreground/40 bg-muted/20 p-4 text-sm text-muted-foreground">
+          This information is fetched directly from the BlindBox microservice and includes the associated
+          category name through the SQL join logic defined in the backend.
+        </p>
+      </div>
     </div>
   );
-}
-
-export async function generateStaticParams() {
-  return blindBoxes.map((box) => ({
-    id: box.id,
-  }));
 }
