@@ -15,18 +15,24 @@ export default function FilterSidebar() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // Use a state that can be null initially to avoid hydration mismatch
+  const [priceRange, setPriceRange] = useState<number[] | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedRarity, setSelectedRarity] = useState('');
-  const [priceRange, setPriceRange] = useState([500000]);
 
   useEffect(() => {
-    setSelectedBrands(searchParams.get('brands')?.split(',') || []);
-    setSelectedCategories(searchParams.get('categories')?.split(',') || []);
-    setSelectedRarity(searchParams.get('rarity') || '');
-    const price = searchParams.get('price');
-    if (price) {
-      setPriceRange([parseInt(price)]);
+    const brandsParam = searchParams.get('brands');
+    const categoriesParam = searchParams.get('categories');
+    const rarityParam = searchParams.get('rarity');
+    const priceParam = searchParams.get('price');
+
+    setSelectedBrands(brandsParam ? brandsParam.split(',') : []);
+    setSelectedCategories(categoriesParam ? categoriesParam.split(',') : []);
+    setSelectedRarity(rarityParam || '');
+    
+    if (priceParam) {
+      setPriceRange([parseInt(priceParam)]);
     } else {
       setPriceRange([500000]);
     }
@@ -118,16 +124,20 @@ export default function FilterSidebar() {
 
         <div>
           <h3 className="mb-2 font-headline font-semibold">Price Range</h3>
-          <Slider
-            value={priceRange}
-            onValueChange={(value) => setPriceRange(value)}
-            onValueCommit={(value) => handleFilterChange('price', value)}
-            max={500000}
-            step={10000}
-          />
-          <p className="mt-2 text-sm text-muted-foreground">
-            Up to {priceRange[0].toLocaleString()}đ
-          </p>
+          {priceRange !== null && (
+            <>
+              <Slider
+                value={priceRange}
+                onValueChange={(value) => setPriceRange(value)}
+                onValueCommit={(value) => handleFilterChange('price', value)}
+                max={500000}
+                step={10000}
+              />
+              <p className="mt-2 text-sm text-muted-foreground">
+                Up to {priceRange[0].toLocaleString('en-US')}đ
+              </p>
+            </>
+          )}
         </div>
         
         <Button variant="ghost" onClick={clearFilters} className="w-full">
