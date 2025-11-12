@@ -39,6 +39,7 @@ const prompt = ai.definePrompt({
   name: 'rareItemSuggestionsPrompt',
   input: {schema: RareItemSuggestionsInputSchema},
   output: {schema: RareItemSuggestionsOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert in collectible items and their rarities. Based on the rarity statistics provided for a blind box item, suggest other rare items that a user might be interested in.
 
 Rarity Statistics: {{{rarityStats}}}
