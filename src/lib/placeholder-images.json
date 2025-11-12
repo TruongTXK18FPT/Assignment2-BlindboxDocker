@@ -1,3 +1,88 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-box",
+      "description": "A magical blind box opening with items floating out",
+      "imageUrl": "https://images.unsplash.com/photo-1656543802898-41c8c46683a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxrYXdhaWklMjBibGluZCUyMGJveHxlbnwwfHx8fDE3NjI5NTg0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii blind box"
+    },
+    {
+      "id": "hero-bunny",
+      "description": "A cute floating bunny toy",
+      "imageUrl": "https://images.unsplash.com/photo-1739643678074-bdc60980995b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxrYXdhaWklMjBidW5ueXxlbnwwfHx8fDE3NjI5NTg0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii bunny"
+    },
+    {
+      "id": "hero-cat",
+      "description": "A cute floating cat toy",
+      "imageUrl": "https://images.unsplash.com/photo-1658173095725-ad8aea730809?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxrYXdhaWklMjBjYXR8ZW58MHx8fHwxNzYyOTE0MTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii cat"
+    },
+    {
+      "id": "hero-star",
+      "description": "A cute floating star",
+      "imageUrl": "https://images.unsplash.com/photo-1734181696810-0e857f823d9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjdXRlJTIwc3RhcnxlbnwwfHx8fDE3NjI5NTg0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute star"
+    },
+    {
+      "id": "hero-heart",
+      "description": "A cute floating heart",
+      "imageUrl": "https://images.unsplash.com/photo-1682319309893-54d9f7108cb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjdXRlJTIwaGVhcnR8ZW58MHx8fHwxNzYyOTU4NDEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute heart"
+    },
+    {
+      "id": "bb1",
+      "description": "Magical Bunny Dream Box",
+      "imageUrl": "https://images.unsplash.com/photo-1699140034822-011cc2de9917?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxrYXdhaWklMjBidW5ueSUyMGJveHxlbnwwfHx8fDE3NjI5NTg0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii bunny box"
+    },
+    {
+      "id": "bb2",
+      "description": "Cosmic Kitten Mystery Crate",
+      "imageUrl": "https://images.unsplash.com/photo-1598935888738-cd2622bcd437?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxrYXdhaWklMjBjYXQlMjBib3h8ZW58MHx8fHwxNzYyOTU4NDEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii cat box"
+    },
+    {
+      "id": "bb3",
+      "description": "Forest Spirit Surprise Egg",
+      "imageUrl": "https://images.unsplash.com/photo-1742466526997-2e42f00d70eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYW50YXN5JTIwY3JlYXR1cmUlMjBib3h8ZW58MHx8fHwxNzYyOTU4NDEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy creature box"
+    },
+    {
+      "id": "bb4",
+      "description": "Starry Night Bear Capsule",
+      "imageUrl": "https://images.unsplash.com/photo-1653443861755-23825b1a630e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrYXdhaWklMjBiZWFyJTIwYm94fGVufDB8fHx8MTc2Mjk1ODQxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii bear box"
+    },
+    {
+      "id": "bb5",
+      "description": "Oceanic Wonders Treasure Chest",
+      "imageUrl": "https://images.unsplash.com/photo-1741039660590-f5da37c95e8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxvY2VhbiUyMGNyZWF0dXJlJTIwYm94fGVufDB8fHx8MTc2Mjk1ODQxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ocean creature box"
+    },
+    {
+      "id": "bb6",
+      "description": "Sweet Treats Pastry Pack",
+      "imageUrl": "https://images.unsplash.com/photo-1654910636717-08778fff4ebe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmb29kJTIwdGhlbWVkJTIwYm94fGVufDB8fHx8MTc2Mjk1ODQxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food themed box"
+    },
+    {
+      "id": "login-bunny",
+      "description": "A cute bunny peeking",
+      "imageUrl": "https://images.unsplash.com/photo-1667580198317-56ba4afd6045?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrYXdhaWklMjBidW5ueXxlbnwwfHx8fDE3NjI5NTg0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii bunny"
+    },
+    {
+      "id": "login-cat",
+      "description": "A cute cat peeking",
+      "imageUrl": "https://images.unsplash.com/photo-1658173093205-0c0cb4febaac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrYXdhaWklMjBjYXR8ZW58MHx8fHwxNzYyOTE0MTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kawaii cat"
+    },
+    {
+      "id": "admin-avatar",
+      "description": "Admin user avatar",
+      "imageUrl": "https://images.unsplash.com/photo-1630910561339-4e22c7150093?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBhdmF0YXJ8ZW58MHx8fHwxNzYyOTUxNDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person avatar"
+    }
+  ]
 }
